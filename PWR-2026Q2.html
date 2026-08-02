@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PWR 2026Q2 Earnings Snapshot</title>
+<style>
+  :root {
+    --bg:#1A1A1D; --card:#26262A; --hd:#0F0F11; --hdtx:#EDEAE6; --hdmut:#8E8A84;
+    --ink:#EDEAE6; --body:#A9A49D; --dim:#7C7770; --line:#333338; --thbg:#2E2E33;
+    --up:#4FA97C; --down:#E0574F; --accent:#C97A45; --accent2:#DDA355;
+    --bd:1px solid #313136;
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--bg); color:var(--ink); padding:22px;
+         font-family:-apple-system,"Segoe UI","Microsoft JhengHei","PingFang TC",sans-serif;
+         -webkit-font-smoothing:antialiased; }
+  .sheet { max-width:1180px; margin:0 auto; display:flex; flex-direction:column; gap:12px; }
+  .card { background:var(--card); border:var(--bd); border-radius:8px; overflow:hidden;
+          display:flex; flex-direction:column; }
+  .card-hd { background:var(--hd); color:var(--hdtx); padding:11px 16px; font-size:11.5px;
+             font-weight:700; letter-spacing:.12em; text-transform:uppercase; flex:0 0 auto; }
+  .card-bd { padding:4px 16px 14px; flex:1; display:flex; flex-direction:column;
+             justify-content:space-around; }
+
+  .header { background:var(--card); border:var(--bd); border-radius:8px; padding:17px 22px;
+            display:flex; align-items:center; gap:22px; }
+  .logo { font-size:29px; font-weight:800; letter-spacing:-.6px; white-space:nowrap; color:var(--ink); }
+  .logo-sub { font-size:9.5px; color:var(--dim); letter-spacing:.16em; font-weight:700; margin-top:3px; }
+  .htitle { flex:1; text-align:center; }
+  .htitle h1 { font-size:28px; font-weight:800; letter-spacing:-.4px; line-height:1.15; }
+  .htitle p { font-size:13px; color:var(--accent2); font-weight:600; margin-top:6px; }
+  .ticker { border:1.5px solid var(--accent); border-radius:6px; padding:8px 17px; text-align:center; }
+  .ticker .lbl { font-size:8.5px; color:var(--dim); letter-spacing:.16em; font-weight:700; }
+  .ticker .sym { font-size:22px; font-weight:800; color:var(--accent2); line-height:1.25; }
+  .ticker .dt { font-size:9.5px; color:var(--body); }
+
+  .kpis { background:var(--hd); border:var(--bd); border-radius:8px; display:flex; }
+  .kpi-tag { padding:14px 16px; display:flex; align-items:center; justify-content:center;
+             color:var(--accent); font-size:9.5px; font-weight:800; letter-spacing:.14em;
+             text-align:center; min-width:74px; writing-mode:vertical-rl; text-orientation:mixed; }
+  .kpi { flex:1; padding:15px 10px; text-align:center; border-left:1px solid rgba(255,255,255,.07); }
+  .kpi .k { font-size:9.5px; color:var(--hdmut); font-weight:700; letter-spacing:.08em; text-transform:uppercase; }
+  .kpi .v { font-size:27px; font-weight:800; color:var(--hdtx); margin:5px 0 3px;
+            letter-spacing:-.6px; font-variant-numeric:tabular-nums; }
+  .kpi .d { font-size:11.5px; font-weight:700; font-variant-numeric:tabular-nums; }
+  .kpi .n { font-size:9.5px; color:var(--dim); margin-top:4px; }
+  .up { color:var(--up); } .down { color:var(--down); } .amber { color:var(--accent2); }
+
+  .cols3 { display:grid; grid-template-columns:1fr 1.1fr 1fr; gap:12px; align-items:stretch; }
+  .item { padding:11px 0 11px 12px; border-bottom:1px solid var(--line);
+          border-left:2px solid var(--accent); margin-left:1px; }
+  .item:last-child { border-bottom:0; }
+  .item h4 { font-size:13.5px; font-weight:700; color:var(--ink); margin-bottom:4px; line-height:1.3; }
+  .item p { font-size:12px; color:var(--body); line-height:1.65; }
+  .hl { color:var(--up); font-weight:700; } .hlr { color:var(--down); font-weight:700; }
+
+  table { width:100%; border-collapse:collapse; font-size:11.5px; }
+  th { background:var(--thbg); color:var(--ink); font-size:9px; text-transform:uppercase;
+       letter-spacing:.08em; padding:7px 8px; text-align:right; font-weight:700; }
+  th:first-child { text-align:left; }
+  td { padding:6px 8px; border-bottom:1px solid var(--line); text-align:right; color:var(--body);
+       font-variant-numeric:tabular-nums; }
+  td:first-child { text-align:left; color:var(--ink); font-weight:600; }
+  tr.sub td:first-child { padding-left:17px; font-weight:400; color:var(--dim); }
+  tr.tot td { background:rgba(255,255,255,.035); font-weight:700; color:var(--ink); }
+  .num { font-weight:700; }
+
+  .outlook { background:var(--hd); border:var(--bd); border-radius:6px; padding:13px 15px; margin-top:13px; }
+  .outlook h5 { font-size:10px; letter-spacing:.12em; color:var(--accent); font-weight:800;
+                margin-bottom:8px; text-transform:uppercase; }
+  .outlook li { list-style:none; font-size:11.5px; color:var(--body); line-height:1.7;
+                padding-left:12px; position:relative; }
+  .outlook li::before { content:"·"; position:absolute; left:2px; color:var(--accent); font-weight:700; }
+  .outlook b { color:var(--ink); }
+
+  .charts { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .chart-cap { display:flex; align-items:baseline; justify-content:space-between; margin-bottom:7px; }
+  .chart-cap .t { font-size:12.5px; font-weight:700; color:var(--ink); }
+  .chart-cap .u { font-size:10px; color:var(--dim); }
+  .gt { font-size:9px; fill:var(--dim); font-variant-numeric:tabular-nums; }
+  .xt { font-size:9.5px; fill:var(--body); font-variant-numeric:tabular-nums; }
+  .bl { font-size:10px; font-weight:700; font-variant-numeric:tabular-nums; }
+  .chart-foot { font-size:11.5px; color:var(--body); line-height:1.65; margin-top:10px;
+                border-top:1px solid var(--line); padding-top:10px; }
+  .chart-foot b { color:var(--ink); }
+  .lgd { display:flex; gap:15px; font-size:10.5px; color:var(--body); margin-top:8px; }
+  .lgd i { width:10px; height:10px; border-radius:2px; display:inline-block; margin-right:5px; }
+
+  .row3 { display:grid; grid-template-columns:1fr 218px 1fr; gap:12px; align-items:stretch; }
+  .hd-green { background:#2F6B4F; } .hd-red { background:#8C3B34; }
+  .li { display:flex; gap:9px; padding:9px 0; font-size:12px; line-height:1.65; color:var(--body);
+        border-bottom:1px solid var(--line); }
+  .li:last-child { border-bottom:0; }
+  .li .mk { flex:0 0 15px; height:15px; border-radius:50%; color:#14140F; font-size:9px;
+            display:flex; align-items:center; justify-content:center; margin-top:3px; font-weight:800; }
+  .mk-g { background:var(--up); } .mk-r { background:var(--down); }
+  .li b { color:var(--ink); }
+
+  .gauge { background:var(--card); border:var(--bd); border-radius:8px; padding:16px 12px;
+           text-align:center; display:flex; flex-direction:column; justify-content:center; }
+  .gauge .lbl { font-size:9.5px; letter-spacing:.13em; color:var(--dim); font-weight:700; margin-top:7px; }
+  .gauge .val { font-size:17px; font-weight:800; color:var(--up); line-height:1.3; margin-top:5px; }
+  .gauge .note { font-size:10.5px; color:var(--dim); margin-top:10px; line-height:1.6; }
+
+  .cols2 { display:grid; grid-template-columns:1.02fr 1fr; gap:12px; align-items:stretch; }
+  .rate { display:flex; align-items:center; gap:10px; padding:7px 0; }
+  .rate .nm { flex:0 0 130px; font-weight:700; color:var(--ink); font-size:10px;
+              text-transform:uppercase; letter-spacing:.06em; }
+  .stars { color:var(--accent2); font-size:14px; letter-spacing:1.5px; flex:0 0 92px; }
+  .stars .off { color:#3D3D42; }
+  .rate .txt { color:var(--body); font-size:11.5px; }
+
+  .thesis { border-top:1px solid var(--line); margin-top:12px; padding-top:12px; }
+  .thesis h5 { font-size:9.5px; letter-spacing:.13em; color:var(--accent); font-weight:800; margin-bottom:6px; }
+  .thesis p { font-size:12px; color:var(--body); line-height:1.7; }
+  .thesis b { color:var(--ink); }
+
+  .verdict { display:flex; align-items:center; gap:16px; }
+  .badge { flex:0 0 108px; text-align:center; }
+  .badge .circle { width:58px; height:58px; border-radius:50%; border:2px solid var(--up);
+                   color:var(--up); font-size:25px; display:flex; align-items:center;
+                   justify-content:center; margin:0 auto 8px; }
+  .badge .txt { font-size:24px; font-weight:800; color:var(--up); letter-spacing:-.5px; }
+  .badge .sub { font-size:9px; color:var(--dim); line-height:1.5; margin-top:6px; }
+  .verdict .why { font-size:12px; color:var(--body); line-height:1.75; }
+  .verdict .why b { color:var(--ink); }
+
+  .valbox { margin-top:13px; }
+  .valbox h5 { background:var(--hd); color:var(--hdtx); font-size:9.5px; letter-spacing:.13em;
+               font-weight:800; padding:7px 10px; border-radius:5px 5px 0 0; text-align:center;
+               text-transform:uppercase; }
+  .entry { background:rgba(201,122,69,.09); border:1px solid rgba(201,122,69,.3);
+           border-radius:5px; padding:11px 13px; margin-top:11px; }
+  .entry h6 { font-size:9.5px; letter-spacing:.12em; color:var(--accent2); font-weight:800; margin-bottom:6px; }
+  .entry p { font-size:11.5px; color:var(--body); line-height:1.7; }
+  .entry b { color:var(--accent2); }
+
+  .bottom { background:var(--hd); border:var(--bd); border-radius:8px; padding:16px 20px; }
+  .bottom .tx { font-size:13.5px; color:var(--body); line-height:1.75; }
+  .bottom .tx b { color:var(--accent2); }
+  .bottom .tx .g { color:var(--up); font-weight:700; }
+  .bottom .tx .r { color:var(--down); font-weight:700; }
+
+  .foot { padding:4px 4px 0; }
+  .foot p { font-size:10.5px; color:var(--dim); line-height:1.8; }
+  .foot p + p { margin-top:5px; }
+  .foot b { color:var(--body); }
+
+  @media (max-width:960px) {
+    .cols3,.row3,.cols2,.charts { grid-template-columns:1fr; }
+    .kpis { flex-wrap:wrap; }
+    .kpi-tag { width:100%; writing-mode:horizontal-tb; min-height:34px; }
+    .kpi { min-width:33%; } .header { flex-direction:column; text-align:center; }
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <div class="header">
+    <div>
+      <div class="logo">Quanta Services</div>
+      <div class="logo-sub">QUANTA SERVICES, INC.</div>
+    </div>
+    <div class="htitle">
+      <h1>2026Q2 EARNINGS SNAPSHOT</h1>
+      <p>營收 +41%、在手訂單創新高 $534 億，全年財測調升</p>
+    </div>
+    <div class="ticker">
+      <div class="lbl">TICKER</div>
+      <div class="sym">PWR</div>
+      <div class="dt">2026/07/30 發布</div>
+    </div>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi-tag">KEY HIGHLIGHTS</div>
+    <div class="kpi"><div class="k">Net Revenue</div><div class="v">$9.56B</div><div class="d up">▲ 41% YoY</div><div class="n ">單季新高</div></div>
+    <div class="kpi"><div class="k">Total Backlog</div><div class="v">$53.4B</div><div class="d up">創新高</div><div class="n ">RPO $33.6B</div></div>
+    <div class="kpi"><div class="k">GAAP Diluted EPS</div><div class="v">$2.96</div><div class="d up">▲ 95% YoY</div><div class="n amber">調整後 $4.24</div></div>
+    <div class="kpi"><div class="k">Adjusted EBITDA</div><div class="v">$1.1B</div><div class="d up">▲ 大幅</div><div class="n ">營益率 7.2%</div></div>
+    <div class="kpi"><div class="k">Free Cash Flow</div><div class="v">$0.86B</div><div class="d up">▲ 438% YoY</div><div class="n ">全年估 $2–2.5B</div></div>
+  </div>
+
+  <div class="cols3">
+    <div class="card">
+      <div class="card-hd">What Stood Out</div>
+      <div class="card-bd">
+        <div class="item"><h4>在手訂單創新高</h4><p>總在手訂單 <span class='hl'>$534 億</span>、RPO $336 億。約當 <span class='hl'>1.4 年</span>營收的可見度。</p></div>
+        <div class="item"><h4>營收加速到 +41%</h4><p>單季 $95.6 億。電網與資料中心電力建置需求同步放量。</p></div>
+        <div class="item"><h4>全年財測全面調升</h4><p>營收上修至 <span class='hl'>$393–397 億</span>、調整後 EPS $16.45–16.95、自由現金流 $20–25 億。</p></div>
+        <div class="item"><h4>處在資本支出的下游</h4><p>超大規模業者每年數千億美元的算力投資，<span class='hl'>電力與土建這一段</span>由這類公司承接。</p></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-hd">Financial Results（2026Q2）</div>
+      <div class="card-bd">
+        <table>
+          <thead><tr><th>$ in billions</th><th>2026Q2</th><th>YoY</th><th>備註</th></tr></thead>
+          <tbody>
+            <tr class="tot"><td>Total Revenue</td><td class="num">9.56</td><td class="num up">+41%</td><td class="">單季新高</td></tr>
+            <tr><td>Operating Income</td><td class="num">0.69</td><td class="num up">+87%</td><td class="">營益率 7.2%</td></tr>
+            <tr><td>Adjusted EBITDA</td><td class="num">1.10</td><td class="num ">—</td><td class="">全年估 4.1–4.2</td></tr>
+            <tr><td>Net Income</td><td class="num">0.45</td><td class="num ">—</td><td class="">歸屬普通股</td></tr>
+            <tr class="tot"><td>GAAP Diluted EPS</td><td class="num">$2.96</td><td class="num up">+95%</td><td class="">—</td></tr>
+            <tr><td>Adjusted Diluted EPS</td><td class="num">$4.24</td><td class="num ">—</td><td class="amber">差 $1.28</td></tr>
+            <tr><td>Capital Expenditure</td><td class="num">0.23</td><td class="num down">+64%</td><td class="">僅佔營收 2%</td></tr>
+            <tr class="tot"><td>Free Cash Flow</td><td class="num">0.86</td><td class="num up">+438%</td><td class="">大幅改善</td></tr>
+            <tr><td>Total Backlog</td><td class="num">53.4</td><td class="num up">創新高</td><td class="">約 1.4 年營收</td></tr>
+            <tr><td>RPO</td><td class="num">33.6</td><td class="num ">—</td><td class="">已簽約</td></tr>
+          </tbody>
+        </table>
+        <div class="outlook">
+          <h5>全年 2026 財測（本季全面調升）</h5>
+          <li>營收 <b>$39.3–39.7B</b></li>
+          <li>調整後 EBITDA <b>$4.09–4.21B</b></li>
+          <li>調整後 EPS <b>$16.45–16.95</b></li>
+          <li>自由現金流 <b>$2.0–2.5B</b></li>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-hd">Capital &amp; Capacity Update</div>
+      <div class="card-bd">
+        <div class="item"><h4>自由現金流 $8.6 億</h4><p>年增 <span class='hl'>438%</span>。營運現金流 $11 億，資本支出僅 $2.3 億。</p></div>
+        <div class="item"><h4>本身是輕資產</h4><p>年度 capex 約 <span class='hl'>$6 億</span>，佔營收 2% 上下。承接 AI 建設但不承擔算力折舊。</p></div>
+        <div class="item"><h4>GAAP 與調整後落差大</h4><p>GAAP EPS $2.96、調整後 <span class='hlr'>$4.24</span>，差 $1.28。差異主要來自併購形成的無形資產攤銷。</p></div>
+        <div class="item"><h4>三年營收近乎翻倍</h4><p>17.1 → 20.9 → 23.7 → <span class='hl'>28.5</span>（年度）。本年度指引再跳增至約 39.5。</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-hd">三年走勢：股價 +218%，自由現金流同步翻倍</div>
+    <div class="card-bd">
+      <div class="charts">
+        <div>
+          <div class="chart-cap"><span class="t">股價月線（2023/08 – 2026/07）</span><span class="u">USD・月收盤</span></div>
+<svg viewBox="0 0 620 182" width="100%" style="display:block">
+<line x1="46" y1="18.0" x2="606" y2="18.0" stroke="#333338"/>
+<text class="gt" x="40" y="21.0" text-anchor="end">820</text>
+<line x1="46" y1="64.7" x2="606" y2="64.7" stroke="#333338"/>
+<text class="gt" x="40" y="67.7" text-anchor="end">573</text>
+<line x1="46" y1="111.3" x2="606" y2="111.3" stroke="#333338"/>
+<text class="gt" x="40" y="114.3" text-anchor="end">327</text>
+<line x1="46" y1="158.0" x2="606" y2="158.0" stroke="#42424a"/>
+<text class="gt" x="40" y="161.0" text-anchor="end">80</text>
+<path d="M46,158 L46.0,133.4 L62.0,137.7 L78.0,141.5 L94.0,137.5 L110.0,132.3 L126.0,136.4 L142.0,127.4 L158.0,124.0 L174.0,124.2 L190.0,120.9 L206.0,125.1 L222.0,122.9 L238.0,121.1 L254.0,116.7 L270.0,116.1 L286.0,108.0 L302.0,113.3 L318.0,114.9 L334.0,124.0 L350.0,125.0 L366.0,117.8 L382.0,108.3 L398.0,101.6 L414.0,96.3 L430.0,101.6 L446.0,94.7 L462.0,88.2 L478.0,85.2 L494.0,93.3 L510.0,83.3 L526.0,66.6 L542.0,69.3 L558.0,35.4 L574.0,38.5 L590.0,36.9 L606.0,46.9 L606,158 Z" fill="#4FA97C" fill-opacity=".15"/>
+<polyline fill="none" stroke="#4FA97C" stroke-width="2.2" stroke-linejoin="round" points="46.0,133.4 62.0,137.7 78.0,141.5 94.0,137.5 110.0,132.3 126.0,136.4 142.0,127.4 158.0,124.0 174.0,124.2 190.0,120.9 206.0,125.1 222.0,122.9 238.0,121.1 254.0,116.7 270.0,116.1 286.0,108.0 302.0,113.3 318.0,114.9 334.0,124.0 350.0,125.0 366.0,117.8 382.0,108.3 398.0,101.6 414.0,96.3 430.0,101.6 446.0,94.7 462.0,88.2 478.0,85.2 494.0,93.3 510.0,83.3 526.0,66.6 542.0,69.3 558.0,35.4 574.0,38.5 590.0,36.9 606.0,46.9"/>
+<circle cx="46.0" cy="133.4" r="3.4" fill="#4FA97C"/>
+<text class="bl" x="50.0" y="145.4" fill="#4FA97C" text-anchor="start">$210</text>
+<circle cx="558.0" cy="35.4" r="3.4" fill="#C97A45"/>
+<text class="bl" x="558.0" y="26.4" fill="#C97A45" text-anchor="middle">$728 高點</text>
+<circle cx="606.0" cy="46.9" r="3.4" fill="#4FA97C"/>
+<text class="bl" x="602.0" y="59.9" fill="#4FA97C" text-anchor="end">$667</text>
+<text class="xt" x="46.0" y="174" text-anchor="start">2023/08</text>
+<text class="xt" x="334.0" y="174" text-anchor="middle">2025/02</text>
+<text class="xt" x="606.0" y="174" text-anchor="end">2026/07</text>
+</svg>
+          <div class="chart-foot">三年 <b>+218%</b>。2026/04 觸頂 $728 後回落，目前 $667、<b>距高點 −8%</b>。營收加速但估值已高，股價進入震盪。</div>
+        </div>
+        <div>
+          <div class="chart-cap"><span class="t">資本支出 vs 自由現金流</span><span class="u">USD 十億・年度</span></div>
+<svg viewBox="0 0 620 182" width="100%" style="display:block">
+<line x1="52" y1="18.0" x2="606" y2="18.0" stroke="#333338"/>
+<text class="gt" x="46" y="21.0" text-anchor="end">5</text>
+<line x1="52" y1="53.0" x2="606" y2="53.0" stroke="#333338"/>
+<text class="gt" x="46" y="56.0" text-anchor="end">4</text>
+<line x1="52" y1="88.0" x2="606" y2="88.0" stroke="#333338"/>
+<text class="gt" x="46" y="91.0" text-anchor="end">2</text>
+<line x1="52" y1="123.0" x2="606" y2="123.0" stroke="#333338"/>
+<text class="gt" x="46" y="126.0" text-anchor="end">1</text>
+<line x1="52" y1="158.0" x2="606" y2="158.0" stroke="#42424a"/>
+<text class="gt" x="46" y="161.0" text-anchor="end">0</text>
+<rect x="78.4" y="146.0" width="26.0" height="12.0" fill="#C97A45" rx="2"/>
+<text class="bl" x="91.4" y="142.0" fill="#C97A45" text-anchor="middle">0</text>
+<rect x="110.4" y="138.4" width="26.0" height="19.6" fill="#4FA97C" rx="2"/>
+<text class="bl" x="123.4" y="134.4" fill="#4FA97C" text-anchor="middle">1</text>
+<text class="xt" x="107.4" y="174" text-anchor="middle">FY2022</text>
+<rect x="189.2" y="146.0" width="26.0" height="12.0" fill="#C97A45" rx="2"/>
+<text class="bl" x="202.2" y="142.0" fill="#C97A45" text-anchor="middle">0</text>
+<rect x="221.2" y="126.1" width="26.0" height="31.9" fill="#4FA97C" rx="2"/>
+<text class="bl" x="234.2" y="122.1" fill="#4FA97C" text-anchor="middle">1</text>
+<text class="xt" x="218.2" y="174" text-anchor="middle">FY2023</text>
+<rect x="300.0" y="141.2" width="26.0" height="16.8" fill="#C97A45" rx="2"/>
+<text class="bl" x="313.0" y="137.2" fill="#C97A45" text-anchor="middle">1</text>
+<rect x="332.0" y="116.6" width="26.0" height="41.4" fill="#4FA97C" rx="2"/>
+<text class="bl" x="345.0" y="112.6" fill="#4FA97C" text-anchor="middle">1</text>
+<text class="xt" x="329.0" y="174" text-anchor="middle">FY2024</text>
+<rect x="410.8" y="140.9" width="26.0" height="17.1" fill="#C97A45" rx="2"/>
+<text class="bl" x="423.8" y="136.9" fill="#C97A45" text-anchor="middle">1</text>
+<rect x="442.8" y="112.6" width="26.0" height="45.4" fill="#4FA97C" rx="2"/>
+<text class="bl" x="455.8" y="108.6" fill="#4FA97C" text-anchor="middle">2</text>
+<text class="xt" x="439.8" y="174" text-anchor="middle">FY2025</text>
+<rect x="521.6" y="135.6" width="26.0" height="22.4" fill="#E0574F" rx="2"/>
+<text class="bl" x="534.6" y="131.6" fill="#E0574F" text-anchor="middle">1</text>
+<rect x="553.6" y="90.8" width="26.0" height="67.2" fill="#4FA97C" rx="2"/>
+<text class="bl" x="566.6" y="86.8" fill="#4FA97C" text-anchor="middle">2</text>
+<text class="xt" x="550.6" y="174" text-anchor="middle">TTM 26Q2</text>
+</svg>
+          <div class="lgd">
+            <span><i style="background:#C97A45"></i>資本支出</span>
+            <span><i style="background:#4FA97C"></i>自由現金流</span>
+          </div>
+          <div class="chart-foot">自身資本支出四年僅 <b>0.43 → 0.61</b>，自由現金流 <b>0.70 → 1.62</b> 同步翻倍。<b>輕資產承接重資產需求</b>是這個商業模式的核心。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row3">
+    <div class="card">
+      <div class="card-hd hd-green">Key Positives</div>
+      <div class="card-bd">
+        <div class="li"><div class="mk mk-g">✓</div><div><b>在手訂單 $534 億創新高</b>：約 1.4 年營收的可見度。</div></div>
+        <div class="li"><div class="mk mk-g">✓</div><div><b>營收加速到 +41%</b>：不是穩定成長，是加速。</div></div>
+        <div class="li"><div class="mk mk-g">✓</div><div><b>全年財測全面調升</b>：營收、EBITDA、EPS、現金流四項同步上修。</div></div>
+        <div class="li"><div class="mk mk-g">✓</div><div><b>自由現金流 +438%</b>：從工程執行轉為現金的效率明顯改善。</div></div>
+        <div class="li"><div class="mk mk-g">✓</div><div><b>輕資產模式</b>：capex 僅佔營收 2%，不承擔 AI 算力的折舊風險。</div></div>
+      </div>
+    </div>
+
+    <div class="gauge">
+<svg viewBox="0 0 200 128" width="100%" style="max-width:196px;margin:0 auto;display:block">
+<path d="M20 100 A80 80 0 0 1 35.28 52.98" fill="none" stroke="#8C3B34" stroke-width="18"/>
+<path d="M35.28 52.98 A80 80 0 0 1 75.28 23.92" fill="none" stroke="#A85F35" stroke-width="18"/>
+<path d="M75.28 23.92 A80 80 0 0 1 124.72 23.92" fill="none" stroke="#A89340" stroke-width="18"/>
+<path d="M124.72 23.92 A80 80 0 0 1 164.72 52.98" fill="none" stroke="#6E9455" stroke-width="18"/>
+<path d="M164.72 52.98 A80 80 0 0 1 180 100" fill="none" stroke="#4FA97C" stroke-width="18"/>
+<line x1="100" y1="100" x2="143.8" y2="56.2" stroke="#EDEAE6" stroke-width="4.5" stroke-linecap="round"/>
+<circle cx="100" cy="100" r="8.5" fill="#EDEAE6"/><circle cx="100" cy="100" r="3.5" fill="#1A1A1D"/></svg>
+      <div class="lbl">OVERALL SENTIMENT</div>
+      <div class="val">BULLISH</div>
+      <div class="note">訂單與財測俱佳，<br>估值是唯一的<br>約束條件</div>
+    </div>
+
+    <div class="card">
+      <div class="card-hd hd-red">Key Risks &amp; Concerns</div>
+      <div class="card-bd">
+        <div class="li"><div class="mk mk-r">✕</div><div><b>GAAP 與調整後差 $1.28</b>：主要為併購無形資產攤銷，成長併購的後遺症。</div></div>
+        <div class="li"><div class="mk mk-r">✕</div><div><b>估值偏高</b>：Forward P/E 36.5x、Trailing 76.4x，已計入多年成長。</div></div>
+        <div class="li"><div class="mk mk-r">✕</div><div><b>營益率僅 7.2%</b>：工程承包本質薄利，執行失誤的緩衝空間小。</div></div>
+        <div class="li"><div class="mk mk-r">✕</div><div><b>需求集中於少數客戶</b>：資料中心與電網客戶若放緩資本支出，訂單能見度會快速消失。</div></div>
+        <div class="li"><div class="mk mk-r">✕</div><div><b>距高點 −8%</b>：財測調升但股價未同步，市場已在質疑估值。</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cols2">
+    <div class="card">
+      <div class="card-hd">Investment Decision Framework</div>
+      <div class="card-bd">
+        <div>
+          <div class="rate"><div class="nm">Growth Outlook</div><div class="stars">★★★★★</div><div class="txt">Exceptional — 營收 +41%</div></div>
+          <div class="rate"><div class="nm">Competitive Moat</div><div class="stars">★★★<span class="off">★★</span></div><div class="txt">Moderate — 工程承包門檻中等</div></div>
+          <div class="rate"><div class="nm">Financial Health</div><div class="stars">★★★★<span class="off">★</span></div><div class="txt">Strong — FCF 大幅改善</div></div>
+          <div class="rate"><div class="nm">Valuation</div><div class="stars">★★<span class="off">★★★</span></div><div class="txt">Rich — Fwd P/E 36.5x</div></div>
+          <div class="rate"><div class="nm">Risk Profile</div><div class="stars">★★★<span class="off">★★</span></div><div class="txt">Moderate — 薄利、客戶集中</div></div>
+          <div class="rate"><div class="nm">Execution Record</div><div class="stars">★★★★<span class="off">★</span></div><div class="txt">Strong — 連年超標</div></div>
+        </div>
+        <div class="thesis"><h5>LONG-TERM THESIS</h5><p>超大規模業者每年投入數千億美元蓋資料中心，<b>電力輸配與土建這一段必須外包</b>，這家是主要承接者。與上游客戶的關鍵差異在資產結構：客戶把現金流變成會折舊的伺服器，這家只需 2% 營收的資本支出就能接單，現金轉換效率因此完全不同。風險不在需求，在估值——36.5 倍 Forward P/E 已把多年成長計入價格，一旦客戶資本支出出現收斂訊號，重評價會很快。</p></div>
+        <div class="thesis"><h5>IDEAL INVESTOR PROFILE</h5><p>想參與 AI 基建但不願承擔算力折舊風險的投資人。能接受偏高估值與工程承包的薄利本質。</p></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-hd">Valuation Context &amp; Framework Rating</div>
+      <div class="card-bd">
+        <div class="verdict">
+          <div class="badge">
+            <div class="circle">✓</div>
+            <div class="txt">POSITIVE</div>
+            <div class="sub">模板評分矩陣<br>換算之框架結論<br><b>非投資建議</b></div>
+          </div>
+          <div class="why">訂單與財測都在最好的位置：在手訂單創新高 <b>$534 億</b>、全年四項指標<b>全面調升</b>、自由現金流 <b>+438%</b>。<br><br>兩件事要盯：GAAP 與調整後 EPS 差 <b>$1.28</b>（併購攤銷），以及 <b>36.5 倍</b> Forward P/E 已計入多年成長。股價距四月高點 −8%，市場的疑慮在估值不在營運。</div>
+        </div>
+        <div class="valbox">
+          <h5>Valuation Snapshot（2026-08-03）</h5>
+          <table>
+            <thead><tr><th>Metric</th><th>Value</th><th>對照</th><th>解讀</th></tr></thead>
+            <tbody>
+              <tr><td>股價</td><td class="num ">$667.36</td><td class="">高點 $727.77</td><td class="">距高點 −8%</td></tr>
+              <tr><td>Forward P/E</td><td class="num ">36.5x</td><td class="amber">偏高</td><td class="">已計入多年成長</td></tr>
+              <tr><td>Trailing P/E</td><td class="num ">76.4x</td><td class="">—</td><td class="amber">GAAP 受攤銷壓抑</td></tr>
+              <tr><td>FCF Yield (TTM)</td><td class="num ">2.37%</td><td class="">—</td><td class="">全年指引將大幅改善</td></tr>
+              <tr><td>在手訂單／年營收</td><td class="num ">~1.4x</td><td class="">創新高</td><td class="">可見度佳</td></tr>
+            </tbody>
+          </table>
+          <div class="entry">
+            <h6>接下來兩季的觀察指標（非進場建議）</h6>
+            <p><b>①</b> 在手訂單是否續增 —— 客戶資本支出的領先指標。<b>②</b> 營益率能否隨規模提升 —— 目前 7.2% 是薄利的天花板測試。<b>③</b> GAAP 與調整後的落差是否收斂 —— 併購步調的側面觀察。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom"><div class="tx"><b>BOTTOM LINE：</b>營收 <span class='g'>+41%</span>、在手訂單創新高 <span class='g'>$534 億</span>、全年財測四項<span class='g'>全面調升</span>。它站在超大規模業者資本支出的下游，卻只需 <span class='g'>2%</span> 營收的自身資本支出——承接重資產需求而不承擔重資產風險。約束在估值：<span class='r'>36.5 倍</span>已把多年成長寫進價格。</div></div>
+
+  <div class="foot">
+    <p><b>資料來源：</b>Quanta Services Q2 2026 財報新聞稿與法說會（2026/07/30）、SEC Form 8-K Ex-99.1。營收、EPS、在手訂單、RPO、全年財測取自官方；歷史序列與估值快照取自 yfinance。</p>
+    <p><b>推算值標註：</b>在手訂單／年營收比 ~1.4x、資本支出佔營收比重、距高點跌幅係依原始數據推算，非公司揭露。</p>
+    <p><b>免責：</b>本圖表為財報資訊整理與分析框架示範，不構成任何證券之買賣建議、要約或投資顧問服務。評分與結論依固定模板規則產生，未考量個人財務狀況、投資目標或風險承受度。投資決策請自行判斷或諮詢持牌專業人士。</p>
+    <p style="margin-top:8px;color:#5C5852">由 research-earnings 產生 · 2026-08-03 · 模板 <code>_assets/earnings_dashboard_template.html</code></p>
+  </div>
+
+</div>
+</body>
+</html>
